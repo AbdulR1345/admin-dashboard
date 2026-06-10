@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vyoma — Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-hidden="true">
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <label for="sidebar-toggle" class="sidebar-close" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </label>
+
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="url(#logoGrad)"/>
+            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="sidebar__title">Vyoma</span>
+          <span class="sidebar__subtitle">Command Center</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <p class="sidebar__label">Overview</p>
+        <a href="#" class="sidebar__link sidebar__link--active">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="sidebar__link">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Users
+          <span class="sidebar__badge">128</span>
+        </a>
+        <a href="#" class="sidebar__link">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Products
+        </a>
+        <a href="#" class="sidebar__link">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </a>
+        <a href="#" class="sidebar__link">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Settings
+        </a>
+
+        <p class="sidebar__label">Support</p>
+        <a href="#" class="sidebar__link">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+        <a href="#" class="sidebar__link sidebar__link--muted">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a>
+      </nav>
+
+      <div class="sidebar__promo">
+        <p class="sidebar__promo-title">Vyoma Pro</p>
+        <p class="sidebar__promo-text">GST reports, bulk export &amp; team access</p>
+        <a href="#" class="sidebar__promo-btn">Learn more</a>
+      </div>
+    </aside>
+
+    <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="header">
+        <div class="header__left">
+          <label for="sidebar-toggle" class="menu-btn" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </label>
+          <div>
+            <p class="header__eyebrow">Wednesday, June 10, 2026</p>
+            <h1 class="header__title">Good morning, Abdul</h1>
+          </div>
+        </div>
+
+        <div class="header__right">
+          <div class="search">
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search__input" placeholder="Search anything...">
+            <kbd class="search__kbd">⌘K</kbd>
+          </div>
+
+          <div class="notifications">
+            <input type="checkbox" id="notif-toggle" class="notif-toggle" aria-hidden="true">
+            <label for="notif-toggle" class="notifications__btn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              <span class="notifications__badge">3</span>
+            </label>
+
+            <div class="notifications__dropdown">
+              <div class="notifications__header">
+                <div>
+                  <h3>Notifications</h3>
+                  <span class="notifications__count">3 unread messages</span>
+                </div>
+                <button class="notifications__mark">Mark all read</button>
+              </div>
+              <ul class="notifications__list">
+                <li class="notifications__item notifications__item--unread">
+                  <div class="notifications__icon notifications__icon--green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+                  </div>
+                  <div class="notifications__body">
+                    <p class="notifications__text"><strong>New order</strong> #2847 — ₹10,750</p>
+                    <time class="notifications__time">2 minutes ago</time>
+                  </div>
+                </li>
+                <li class="notifications__item notifications__item--unread">
+                  <div class="notifications__icon notifications__icon--blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  </div>
+                  <div class="notifications__body">
+                    <p class="notifications__text"><strong>Meera Iyer</strong> commented on your report</p>
+                    <time class="notifications__time">15 minutes ago</time>
+                  </div>
+                </li>
+                <li class="notifications__item notifications__item--unread">
+                  <div class="notifications__icon notifications__icon--purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="notifications__body">
+                    <p class="notifications__text">Server backup <strong>completed</strong> successfully</p>
+                    <time class="notifications__time">1 hour ago</time>
+                  </div>
+                </li>
+                <li class="notifications__item">
+                  <div class="notifications__icon notifications__icon--orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </div>
+                  <div class="notifications__body">
+                    <p class="notifications__text">Weekly analytics report is ready</p>
+                    <time class="notifications__time">Yesterday</time>
+                  </div>
+                </li>
+              </ul>
+              <a href="#" class="notifications__footer">View all notifications →</a>
+            </div>
+          </div>
+
+          <div class="profile">
+            <div class="profile__info">
+              <span class="profile__name">Abdul Rahaman</span>
+              <span class="profile__role">Administrator</span>
+            </div>
+            <div class="profile__avatar">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=AbdulRahaman&backgroundColor=c0aede" alt="Abdul Rahaman" width="40" height="40">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions">
+        <a href="#" class="quick-action quick-action--indigo">
+          <span class="quick-action__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+          <span class="quick-action__label">New Order</span>
+        </a>
+        <a href="#" class="quick-action quick-action--emerald">
+          <span class="quick-action__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          </span>
+          <span class="quick-action__label">Add Product</span>
+        </a>
+        <a href="#" class="quick-action quick-action--amber">
+          <span class="quick-action__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span class="quick-action__label">Generate Report</span>
+        </a>
+        <a href="#" class="quick-action quick-action--violet">
+          <span class="quick-action__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </span>
+          <span class="quick-action__label">View Customers</span>
+        </a>
+      </section>
+
+      <!-- Analytics Cards -->
+      <section class="analytics">
+        <article class="card">
+          <div class="card__top">
+            <div class="card__icon card__icon--indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <span class="card__pill card__pill--up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              12.5%
+            </span>
+          </div>
+          <p class="card__label">Total Revenue</p>
+          <p class="card__value">₹40.2L</p>
+          <p class="card__sub">+₹4.5L from last month</p>
+          <div class="card__sparkline card__sparkline--indigo" aria-hidden="true">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,25 15,20 30,22 45,12 60,15 75,8 90,10 100,5"/></svg>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__top">
+            <div class="card__icon card__icon--emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <span class="card__pill card__pill--up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              8.2%
+            </span>
+          </div>
+          <p class="card__label">Active Users</p>
+          <p class="card__value">2,847</p>
+          <p class="card__sub">+214 new this week</p>
+          <div class="card__sparkline card__sparkline--emerald" aria-hidden="true">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,20 20,18 40,15 60,12 80,10 100,8"/></svg>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__top">
+            <div class="card__icon card__icon--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+            </div>
+            <span class="card__pill card__pill--down">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>
+              3.1%
+            </span>
+          </div>
+          <p class="card__label">Total Orders</p>
+          <p class="card__value">1,429</p>
+          <p class="card__sub">46 pending fulfillment</p>
+          <div class="card__sparkline card__sparkline--amber" aria-hidden="true">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,10 20,12 40,18 60,15 80,20 100,22"/></svg>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__top">
+            <div class="card__icon card__icon--violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <span class="card__pill card__pill--up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              1.2%
+            </span>
+          </div>
+          <p class="card__label">Conversion Rate</p>
+          <p class="card__value">4.6%</p>
+          <p class="card__sub">Industry avg: 3.2%</p>
+          <div class="card__sparkline card__sparkline--violet" aria-hidden="true">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,22 25,18 50,14 75,10 100,6"/></svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts -->
+      <section class="charts">
+        <article class="chart-card">
+          <div class="chart-card__header">
+            <div>
+              <h2>Revenue Overview</h2>
+              <p class="chart-card__desc">Weekly performance breakdown</p>
+            </div>
+            <select class="chart-card__select" aria-label="Time range">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Last year</option>
+            </select>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-chart__grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="bar-chart__bars" aria-hidden="true">
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar" style="--h: 45%"><span class="bar-chart__tooltip">₹4.2L</span></div>
+                <span class="bar-chart__label">Mon</span>
+              </div>
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar" style="--h: 70%"><span class="bar-chart__tooltip">₹6.8L</span></div>
+                <span class="bar-chart__label">Tue</span>
+              </div>
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar" style="--h: 55%"><span class="bar-chart__tooltip">₹5.1L</span></div>
+                <span class="bar-chart__label">Wed</span>
+              </div>
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar bar-chart__bar--highlight" style="--h: 85%"><span class="bar-chart__tooltip">₹8.4L</span></div>
+                <span class="bar-chart__label">Thu</span>
+              </div>
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar" style="--h: 60%"><span class="bar-chart__tooltip">₹5.9L</span></div>
+                <span class="bar-chart__label">Fri</span>
+              </div>
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar" style="--h: 90%"><span class="bar-chart__tooltip">₹9.1L</span></div>
+                <span class="bar-chart__label">Sat</span>
+              </div>
+              <div class="bar-chart__group">
+                <div class="bar-chart__bar" style="--h: 75%"><span class="bar-chart__tooltip">₹7.3L</span></div>
+                <span class="bar-chart__label">Sun</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card__header">
+            <div>
+              <h2>Traffic Sources</h2>
+              <p class="chart-card__desc">Where visitors come from</p>
+            </div>
+          </div>
+          <div class="donut-chart">
+            <div class="donut-chart__ring" aria-hidden="true">
+              <span class="donut-chart__center">
+                <strong>24.8k</strong>
+                <small>Total visits</small>
+              </span>
+            </div>
+            <ul class="donut-chart__legend">
+              <li>
+                <span class="legend-bar" style="--w: 42%; --c: #6366f1"></span>
+                <span class="legend-info"><span>Organic Search</span><strong>42%</strong></span>
+              </li>
+              <li>
+                <span class="legend-bar" style="--w: 28%; --c: #10b981"></span>
+                <span class="legend-info"><span>Direct</span><strong>28%</strong></span>
+              </li>
+              <li>
+                <span class="legend-bar" style="--w: 18%; --c: #f59e0b"></span>
+                <span class="legend-info"><span>Social Media</span><strong>18%</strong></span>
+              </li>
+              <li>
+                <span class="legend-bar" style="--w: 12%; --c: #8b5cf6"></span>
+                <span class="legend-info"><span>Referral</span><strong>12%</strong></span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="chart-card chart-card--wide">
+          <div class="chart-card__header">
+            <div>
+              <h2>User Activity</h2>
+              <p class="chart-card__desc">Monthly active sessions trend</p>
+            </div>
+            <div class="chart-card__legend-inline">
+              <span><i class="dot dot--indigo"></i> Sessions</span>
+              <span><i class="dot dot--emerald"></i> Sign-ups</span>
+            </div>
+          </div>
+          <div class="line-chart" aria-hidden="true">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="none" class="line-chart__svg">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="35" x2="400" y2="35" class="line-chart__gridline"/>
+              <line x1="0" y1="70" x2="400" y2="70" class="line-chart__gridline"/>
+              <line x1="0" y1="105" x2="400" y2="105" class="line-chart__gridline"/>
+              <polygon fill="url(#areaGrad)" points="0,110 0,90 50,70 100,75 150,45 200,55 250,30 300,40 350,20 400,35 400,140 0,140"/>
+              <polyline fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,90 50,70 100,75 150,45 200,55 250,30 300,40 350,20 400,35"/>
+              <polyline fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" opacity="0.7" points="0,100 50,85 100,80 150,70 200,65 250,55 300,50 350,45 400,40"/>
+            </svg>
+            <div class="line-chart__labels">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+              <span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Extra Widgets -->
+      <section class="widgets">
+        <article class="widget">
+          <div class="widget__header">
+            <h2>Recent Activity</h2>
+            <a href="#" class="widget__link">View all</a>
+          </div>
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-item__icon activity-item__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div class="activity-item__body">
+                <p><strong>Priya Sharma</strong> placed order #ORD-2847</p>
+                <time>2 min ago</time>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-item__icon activity-item__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              </span>
+              <div class="activity-item__body">
+                <p><strong>Rahul Verma</strong> signed up as new user</p>
+                <time>28 min ago</time>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-item__icon activity-item__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+              </span>
+              <div class="activity-item__body">
+                <p>Order #ORD-2845 shipped to <strong>Ananya Patel</strong></p>
+                <time>1 hour ago</time>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-item__icon activity-item__icon--purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <div class="activity-item__body">
+                <p>Inventory updated — 24 products restocked</p>
+                <time>3 hours ago</time>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="widget">
+          <div class="widget__header">
+            <h2>Top Products</h2>
+            <a href="#" class="widget__link">See ranking</a>
+          </div>
+          <ul class="product-list">
+            <li class="product-item">
+              <span class="product-item__rank">1</span>
+              <div class="product-item__info">
+                <span class="product-item__name">boAt Airdopes 141</span>
+                <span class="product-item__sales">842 sold · ₹10,750</span>
+              </div>
+              <span class="product-item__pct">32%</span>
+            </li>
+            <li class="product-item">
+              <span class="product-item__rank">2</span>
+              <div class="product-item__info">
+                <span class="product-item__name">Noise ColorFit Pro 5</span>
+                <span class="product-item__sales">615 sold · ₹7,499</span>
+              </div>
+              <span class="product-item__pct">24%</span>
+            </li>
+            <li class="product-item">
+              <span class="product-item__rank">3</span>
+              <div class="product-item__info">
+                <span class="product-item__name">Portronics Key5 Keyboard</span>
+                <span class="product-item__sales">428 sold · ₹7,450</span>
+              </div>
+              <span class="product-item__pct">18%</span>
+            </li>
+            <li class="product-item">
+              <span class="product-item__rank">4</span>
+              <div class="product-item__info">
+                <span class="product-item__name">Ambrane USB-C Hub</span>
+                <span class="product-item__sales">312 sold · ₹3,820</span>
+              </div>
+              <span class="product-item__pct">14%</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="widget">
+          <div class="widget__header">
+            <h2>Monthly Goals</h2>
+            <span class="widget__badge">June 2026</span>
+          </div>
+          <div class="goals">
+            <div class="goal">
+              <div class="goal__top">
+                <span>Revenue Target</span>
+                <strong>₹40.2L / ₹50L</strong>
+              </div>
+              <div class="goal__bar"><span class="goal__fill" style="--p: 80%"></span></div>
+              <p class="goal__note">80% achieved — ₹9.8L remaining</p>
+            </div>
+            <div class="goal">
+              <div class="goal__top">
+                <span>New Customers</span>
+                <strong>214 / 300</strong>
+              </div>
+              <div class="goal__bar"><span class="goal__fill goal__fill--emerald" style="--p: 71%"></span></div>
+              <p class="goal__note">71% achieved — 86 more to go</p>
+            </div>
+            <div class="goal">
+              <div class="goal__top">
+                <span>Order Fulfillment</span>
+                <strong>94%</strong>
+              </div>
+              <div class="goal__bar"><span class="goal__fill goal__fill--amber" style="--p: 94%"></span></div>
+              <p class="goal__note">Above target of 90%</p>
+            </div>
+          </div>
+          <div class="team-online">
+            <p class="team-online__label">Team Online</p>
+            <div class="team-online__avatars">
+              <span class="team-avatar" title="Abdul Rahaman">AR</span>
+              <span class="team-avatar" title="Meera Iyer">MI</span>
+              <span class="team-avatar" title="Arjun Nair">AN</span>
+              <span class="team-avatar team-avatar--more">+4</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Table -->
+      <section class="table-section">
+        <div class="table-section__header">
+          <div>
+            <h2>Recent Orders</h2>
+            <p class="table-section__desc">Latest transactions from your store</p>
+          </div>
+          <div class="table-section__actions">
+            <button class="btn btn--ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filter
+            </button>
+            <button class="btn btn--primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="order-id">#ORD-2847</span></td>
+                <td>
+                  <div class="customer">
+                    <span class="customer__avatar" style="--c: #6366f1">PS</span>
+                    <div><span class="customer__name">Priya Sharma</span><span class="customer__email">priya.sharma@gmail.com</span></div>
+                  </div>
+                </td>
+                <td>boAt Airdopes 141</td>
+                <td class="text-muted">Jun 8, 2026</td>
+                <td class="amount">₹10,750</td>
+                <td><span class="badge badge--success"><span class="badge__dot"></span>Delivered</span></td>
+                <td><button class="table-action" aria-label="More options">⋯</button></td>
+              </tr>
+              <tr>
+                <td><span class="order-id">#ORD-2846</span></td>
+                <td>
+                  <div class="customer">
+                    <span class="customer__avatar" style="--c: #10b981">RV</span>
+                    <div><span class="customer__name">Rahul Verma</span><span class="customer__email">rahul.verma@outlook.in</span></div>
+                  </div>
+                </td>
+                <td>Ambrane USB-C Hub</td>
+                <td class="text-muted">Jun 7, 2026</td>
+                <td class="amount">₹3,820</td>
+                <td><span class="badge badge--warning"><span class="badge__dot"></span>Pending</span></td>
+                <td><button class="table-action" aria-label="More options">⋯</button></td>
+              </tr>
+              <tr>
+                <td><span class="order-id">#ORD-2845</span></td>
+                <td>
+                  <div class="customer">
+                    <span class="customer__avatar" style="--c: #f59e0b">AP</span>
+                    <div><span class="customer__name">Ananya Patel</span><span class="customer__email">ananya.patel@gmail.com</span></div>
+                  </div>
+                </td>
+                <td>Portronics Key5 Keyboard</td>
+                <td class="text-muted">Jun 7, 2026</td>
+                <td class="amount">₹7,450</td>
+                <td><span class="badge badge--info"><span class="badge__dot"></span>Shipped</span></td>
+                <td><button class="table-action" aria-label="More options">⋯</button></td>
+              </tr>
+              <tr>
+                <td><span class="order-id">#ORD-2844</span></td>
+                <td>
+                  <div class="customer">
+                    <span class="customer__avatar" style="--c: #8b5cf6">VS</span>
+                    <div><span class="customer__name">Vikram Singh</span><span class="customer__email">vikram.singh@yahoo.in</span></div>
+                  </div>
+                </td>
+                <td>Monitor Stand Pro</td>
+                <td class="text-muted">Jun 6, 2026</td>
+                <td class="amount">₹2,830</td>
+                <td><span class="badge badge--success"><span class="badge__dot"></span>Delivered</span></td>
+                <td><button class="table-action" aria-label="More options">⋯</button></td>
+              </tr>
+              <tr>
+                <td><span class="order-id">#ORD-2843</span></td>
+                <td>
+                  <div class="customer">
+                    <span class="customer__avatar" style="--c: #ef4444">KR</span>
+                    <div><span class="customer__name">Kavya Reddy</span><span class="customer__email">kavya.reddy@gmail.com</span></div>
+                  </div>
+                </td>
+                <td>Logitech Webcam C920</td>
+                <td class="text-muted">Jun 5, 2026</td>
+                <td class="amount">₹4,990</td>
+                <td><span class="badge badge--danger"><span class="badge__dot"></span>Cancelled</span></td>
+                <td><button class="table-action" aria-label="More options">⋯</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 <strong>Vyoma</strong> Command Center · Built by <strong>Abdul Rahaman</strong></p>
+        <div class="footer__links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Support</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+</body>
+</html>
